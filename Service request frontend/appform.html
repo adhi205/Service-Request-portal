@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Request Portal</title>
+
+    <link rel="stylesheet" href="appforms.css">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>AF</h2>
+        <span>AppForms<br>Training Portal</span>
+    </div>
+
+    <nav>
+        <ul>
+            <li class="active">+ New request</li>
+            <li>
+    <a href="my-request.html">My requests</a>
+</li>
+            <li>Approval queue</li>
+            <li>Reports</li>
+        </ul>
+    </nav>
+
+    <div class="environment">
+        <h4></h4>
+        <p>Fictional data only</p>
+    </div>
+
+</div>
+
+
+<!-- Main Content -->
+
+<div class="main-content">
+
+    <!-- Top Header -->
+
+    <header class="top-header">
+
+        <div>
+            <h5>EMPLOYEE SERVICES</h5>
+            <h2>Service Request Portal</h2>
+        </div>
+
+        <div class="user-profile">
+
+            <div class="user-icon">US</div>
+
+            <div>
+                <h4>User name</h4>
+                <p>Requester</p>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Page Heading -->
+
+    <div class="page-heading">
+
+         <!-- Breadcrumb Navigation -->
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="appform.html">Home</a>
+
+            <span class="breadcrumb-separator">&gt;</span>
+
+           <a href="my-request.html">My Requests</a>
+
+            <span class="breadcrumb-separator">&gt;</span>
+
+            <span class="current-page" aria-current="page">
+                New request
+            </span>
+
+        </nav> 
+
+
+        <div class="heading-row">
+
+            <div>
+                <h1>Create a service request</h1>
+
+                <p>
+                    Describe the issue. The form calculates a
+                    suggested priority and target date before submission.
+                </p>
+            </div>
+
+            <span class="mockup">TRAINING MOCKUP</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Request Progress -->
+
+    <div class="progress-bar">
+
+        <div class="progress-step active">
+            <span>1</span>
+            <p>Request details</p>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step">
+            <span>2</span>
+            <p>Review</p>
+        </div>
+
+        <div class="progress-line"></div>
+
+        <div class="progress-step">
+            <span>3</span>
+            <p>Confirmation</p>
+        </div>
+
+    </div>
+
+
+    <!-- Request Container -->
+
+    <div class="request-container">
+
+
+        <!-- Request Form -->
+
+        <div class="request-form">
+
+            <h3>Request details</h3>
+
+            <p>Required fields are marked with *</p>
+
+            <form id="requestForm">
+
+                <!-- Request Title -->
+
+                <label for="requestTitle">
+                    Request title *
+                </label>
+
+                <input
+                    type="text"
+                    id="requestTitle"
+                    placeholder="Example: Damaged laptop screen"
+                >
+
+
+                <!-- Description -->
+
+                <label for="description">
+                    Description *
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Explain what happened, when it started, and how work is affected."
+                    maxlength="2000"
+                ></textarea>
+
+                <div class="field-info">
+                    <small>Use a short and clear description.</small>
+
+                    <small>
+                        <span id="charCount">0</span> / 2000
+                    </small>
+                </div>
+
+
+                <!-- Category and Asset Tag -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category *
+                        </label>
+
+                        <select id="category">
+
+                            <option value="">Select a category</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Network</option>
+
+                            <option value="Access and permissions">
+                                Access and permissions
+                            </option>
+
+                        </select>
+
+                        <small class="helper-text">
+                            Choose the category that best matches your request.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="assetTag">
+                            Asset tag
+                        </label>
+
+                        <input
+                            type="text"
+                            id="assetTag"
+                            placeholder="Example: LAP-1188"
+                        >
+
+                        <small class="helper-text">
+                            Required when the category is Hardware.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Business Impact and Urgency -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Business impact *</label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="impact"
+                                value="individual"
+                            >
+                            Individual affected
+                        </label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="impact"
+                                value="team"
+                            >
+                            Team affected
+                        </label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="impact"
+                                value="work"
+                            >
+                            Work stopped
+                        </label>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Urgency *</label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="urgency"
+                                value="routine"
+                            >
+                            Routine
+                        </label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="urgency"
+                                value="needed"
+                            >
+                            Needed soon
+                        </label>
+
+                        <label class="radio-label">
+                            <input
+                                type="radio"
+                                name="urgency"
+                                value="immediate"
+                            >
+                            Immediate
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Suggested Priority and Target Date -->
+
+                <div class="form-row suggested-details">
+
+                    <div class="form-group">
+
+                        <label for="priority">
+                            Suggested priority
+                        </label>
+
+                        <input
+                            type="text"
+                            id="priority"
+                            value="LOW"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="targetDate">
+                            Target date
+                        </label>
+
+                        <input
+                            type="text"
+                            id="targetDate"
+                            value="Not calculated"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+
+                <div class="form-buttons">
+
+                    <button type="button" id="saveDraft">
+                        Save Draft
+                    </button>
+
+                    <button type="reset" id="resetBtn">
+                        Reset
+                    </button>
+
+                    <button type="submit" id="submitBtn">
+                        Submit Request
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Request Summary -->
+
+        <div class="summary-panel">
+
+            <div class="summary-heading">
+
+                <h3>Request Summary</h3>
+
+                <span class="draft-badge">DRAFT</span>
+
+            </div>
+
+
+            <div class="summary-item">
+                <p>Project</p>
+                <strong>Employee Services</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Requester</p>
+                <strong>User Name</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Category</p>
+                <strong id="summaryCategory">Not selected</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Asset</p>
+                <strong id="summaryAsset">Not provided</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Priority</p>
+                <strong id="summaryPriority">LOW</strong>
+            </div>
+
+            <div class="summary-item">
+                <p>Target Date</p>
+                <strong id="summaryDate">Not selected</strong>
+            </div>
+
+
+            <!-- Before You Submit -->
+
+            <div class="before-submit">
+
+                <h4>Before you submit</h4>
+
+                <ul>
+                    <li>Use fictional training data.</li>
+
+                    <li>
+                        Do not enter passwords or access tokens.
+                    </li>
+
+                    <li>
+                        Check the calculated priority and target date.
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Requests -->
+
+    <div class="recent-requests">
+
+        <div class="recent-header">
+
+            <div>
+                <small>TRAINING RECORDS</small>
+                <h3>Recent requests</h3>
+            </div>
+
+            <a href="#">View all requests</a>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>REQUEST</th>
+                    <th>CATEGORY</th>
+                    <th>PRIORITY</th>
+                    <th>STATUS</th>
+                    <th>TARGET DATE</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <strong>SR-1039</strong>
+                        <small>VPN access for new project</small>
+                    </td>
+
+                    <td>Access and permissions</td>
+
+                    <td>
+                        <span class="priority-normal">
+                            NORMAL
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-approved">
+                            APPROVED
+                        </span>
+                    </td>
+
+                    <td>06 Oct 2026</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <strong>SR-1036</strong>
+                        <small>Design software installation</small>
+                    </td>
+
+                    <td>Software</td>
+
+                    <td>
+                        <span class="priority-low">
+                            LOW
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-progress">
+                            IN PROGRESS
+                        </span>
+                    </td>
+
+                    <td>08 Oct 2026</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script src="appform.js"></script>
+
+</body>
+</html>

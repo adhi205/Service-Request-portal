@@ -1,0 +1,13 @@
+# .NET generated files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Secrets
+appsettings.Development.json
